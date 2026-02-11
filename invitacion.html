@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invitación 💛</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #111;
+      font-family: Arial, sans-serif;
+      color: #fff;
+    }
+
+    .card {
+      background: #000;
+      border-radius: 16px;
+      padding: 20px;
+      max-width: 320px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    video {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+
+    .question {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yes {
+      background: #ffd000;
+      color: #000;
+      font-weight: bold;
+    }
+
+    #no {
+      background: #333;
+      color: #fff;
+    }
+
+    .final-message {
+      display: none;
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 15px;
+      color: #ffd000;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+
+    <!-- VIDEO -->
+    <video autoplay loop muted playsinline>
+      <source src="minion.mp4" type="video/mp4">
+      Tu navegador no soporta video.
+    </video>
+
+    <div class="question" id="question">
+      ¿Quieres ser mi San Valentín? 💛
+    </div>
+
+    <div class="buttons" id="buttons">
+      <button id="yes">Sí</button>
+      <button id="no">No</button>
+    </div>
+
+    <div class="final-message" id="final">
+      YAII 💛💛💛<br>
+      Ya sabía que dirías que sí 🥰
+    </div>
+
+  </div>
+
+  <script>
+  const noBtn = document.getElementById('no');
+  const yesBtn = document.getElementById('yes');
+  const question = document.getElementById('question');
+  const buttons = document.getElementById('buttons');
+  const final = document.getElementById('final');
+
+  let noCount = 0;
+  const maxNo = 12;
+
+  const phrases = [
+    '¿Segura que no? :)',
+    '¿De verdad no? :)',
+    'Piénsalo bien :)',
+    'Vamos di que sí :)',
+    'No seas así :)',
+    'TE DARE SAJIRO :)',
+    'Última advertencia :)',
+    'Ya casi me convences… :)',
+    'No es broma eh :)',
+    'Última oportunidad :)',
+    'Ya no hay vuelta atrás :)',
+    'SI, SI NO TE PARTO LA CABEZA :)'
+  ];
+
+  noBtn.addEventListener('click', () => {
+    noCount++;
+
+    // crecimiento suave del botón SÍ
+    const scale = 1 + noCount * 0.08;
+    yesBtn.style.transform = `scale(${scale})`;
+
+    // cambia el texto
+    question.textContent = phrases[Math.min(noCount - 1, phrases.length - 1)];
+
+    // desaparece el NO en la vez 12
+    if (noCount >= maxNo) {
+      noBtn.style.display = 'none';
+    }
+  });
+
+  yesBtn.addEventListener('click', () => {
+    buttons.style.display = 'none';
+    question.style.display = 'none';
+    final.style.display = 'block';
+  });
+</script>
